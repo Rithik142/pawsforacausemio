@@ -109,7 +109,7 @@ main[tabindex]:focus, section[tabindex]:focus { outline: none !important; }
 .donate-btn:hover { background: var(--pink-deep); color: var(--white); }
 .menu-btn { display: none; padding: 0 .8rem; background: var(--white); color: var(--ink); border: 1px solid #8b978d; }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .js .menu-btn { display: inline-flex; }
   .site-header__in { flex-wrap: wrap; column-gap: .6rem; }
   .js .site-header__in { flex-wrap: nowrap; }

@@ -51,7 +51,7 @@ main a:not([class]):hover { text-decoration-thickness: 2px; }
 
 /* ---------- Home: hero ---------- */
 .hero { background: var(--soft); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: min(720px, calc(100vh - var(--header-height) - 60px)); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: min(720px, 62vw, calc(100vh - var(--header-height) - 60px)); }
 .hero__text {
   align-self: center;
   padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5rem) max(var(--gutter), calc((100vw - var(--wide)) / 2));
@@ -59,7 +59,7 @@ main a:not([class]):hover { text-decoration-thickness: 2px; }
 .hero__text .lead { margin-top: 1.4rem; max-width: 40ch; }
 .hero__text .actions { margin-top: 2rem; }
 .hero__photo { position: relative; min-height: 100%; }
-.hero__photo img { position: absolute; inset: 0; object-position: 50% 20%; }
+.hero__photo img { position: absolute; inset: 0; object-position: 50% 15%; }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__text { max-width: 44rem; padding: 2.25rem var(--gutter) 2rem; }
@@ -223,3 +223,22 @@ main a:not([class]):hover { text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 .plain { margin: 1rem 0 1.25rem; padding-left: 1.2rem; }
 .plain li { margin: .3rem 0; }
+
+/* ---------- Gallery ---------- */
+.album { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.album + .album { border-top: 1px solid var(--line); }
+.album__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem clamp(2rem, 6vw, 6rem); align-items: start; margin-bottom: 1.75rem; }
+.album__head h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.35rem); }
+.album__photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 1vw, .9rem); list-style: none; padding: 0; }
+.album__photos img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--soft); }
+.album__photos--wide img { aspect-ratio: 4 / 3; }
+.album__photos .is-large { position: relative; grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.album__photos--right .is-large { grid-column: 3 / span 2; }
+.album__photos .is-large img { position: absolute; inset: 0; aspect-ratio: auto; }
+@media (max-width: 760px) {
+  .album__head { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
+  .album__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album__photos .is-large, .album__photos--right .is-large { grid-column: 1 / -1; grid-row: auto; }
+  .album__photos .is-large img { position: static; aspect-ratio: 4 / 5; }
+  .album__photos--wide .is-large img { aspect-ratio: 4 / 3; }
+}
