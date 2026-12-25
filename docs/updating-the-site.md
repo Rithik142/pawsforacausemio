@@ -8,13 +8,14 @@ Every photo spot has a fixed size, so a new photo never shifts the page.
 
 | Spot | File | Size (pixels) | Now |
 |---|---|---|---|
-| Home, top of page | `images/photos/home-hero.jpg` | 1500 x 1250 | Fur Ball Gala |
-| Home, story | `images/photos/home-story.jpg` | 1200 x 800 | Closer crop of the same photo. **Replace first.** |
+| Home, top of page | `images/photos/home-hero.jpg` | 1440 x 1650 | Two volunteers with a cat, Ingham County Animal Control & Shelter |
+| Home, story | `images/photos/home-story.jpg` | 1200 x 800 | Dog at the Fur Ball Gala |
 | Home, photo row 1 | `images/photos/field-1.jpg` | 900 x 900 | Filled |
 | Home, photo row 2 | `images/photos/field-2.jpg` | 875 x 875 | Filled |
 | Home, photo row 3 | `images/photos/field-3.jpg` | 900 x 900 | **Empty:** volunteers at a shelter day |
 | Home, photo row 4 | `images/photos/field-4.jpg` | 900 x 900 | **Empty:** a supply drive or fundraiser |
 | Donate | `images/photos/donate.jpg` | 1148 x 875 | Filled |
+| Link preview (texts, social posts) | `images/photos/share.jpg` | 1200 x 630 | Crop of the home photo. Change them together |
 
 **To swap a photo:** save the new one with the same file name and size, and replace the file. Then update its `alt` text (and caption, if it has one) in the page so the words match the picture.
 
@@ -23,6 +24,18 @@ Every photo spot has a fixed size, so a new photo never shifts the page.
 **To see empty spots:** they are hidden from visitors. Add `?photos=show` to the address, for example `pawsforacausemi.org/?photos=show`.
 
 Before publishing, check that everyone recognizable has agreed to be shown, and that a parent or guardian has agreed for anyone under 18. Keep files under about 400 KB.
+
+## Gallery
+
+`gallery.html` has one album per event, newest first. The photos are copies of PAWS Instagram posts, so new posts don't appear by themselves.
+
+**To add an album:**
+1. Save five photos in `images/gallery/`, named like the others (`event-name-1.jpg` to `event-name-5.jpg`). Photo 1 is the large one.
+2. For upright photos, make photo 1 1080 x 1440 and the rest 660 x 880. For sideways photos, use 1200 x 900 and 800 x 600, and add `album__photos--wide` to the list's class.
+3. Copy a whole `<section class="album">` block to the top of the list. Change the heading, its `id` (and the matching `aria-labelledby`), the text, the Instagram link and date, the photo names and each `alt`.
+4. Add `album__photos--right` to every other album to put the large photo on the right.
+
+**To remove a photo:** swap in another with the same file name, and update its `alt`.
 
 ## Events
 
