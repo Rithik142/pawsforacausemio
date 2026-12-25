@@ -1,147 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Upcoming Events | PAWS FOR A CAUSE</title>
-  <meta name="description" content="Stay up to date with volunteer opportunities, fundraisers, community outreach events, and other PAWS FOR A CAUSE activities."/>
-  <meta name="theme-color" content="#f7f8f5"/>
-  <meta property="og:title" content="Upcoming Events | PAWS FOR A CAUSE"/>
-  <meta property="og:description" content="Volunteer opportunities, fundraisers, and community outreach events for PAWS FOR A CAUSE, a youth-led 501(c)(3) animal-welfare nonprofit in Michigan."/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Upcoming events | PAWS FOR A CAUSE</title>
+  <meta name="description" content="Upcoming shelter days, supply drives and fundraisers with PAWS FOR A CAUSE and its partners around Lansing, Michigan."/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="canonical" href="https://pawsforacausemi.org/events.html"/>
+  <meta property="og:title" content="Upcoming events | PAWS FOR A CAUSE"/>
+  <meta property="og:description" content="Upcoming shelter days, supply drives and fundraisers with PAWS FOR A CAUSE and its partners around Lansing, Michigan."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://pawsforacausemi.org/events.html"/>
-  <meta property="og:image" content="images/Homepage.jpg"/>
+  <meta property="og:image" content="https://pawsforacausemi.org/images/photos/home-hero.jpg"/>
 
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
-  <link rel="stylesheet" href="assets/internal.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/pages.css"/>
+  <link rel="stylesheet" href="assets/chrome.css"/>
   <script src="scripts.js" defer></script>
-
-  <style>
-    /* Centered, responsive Google Calendar embed */
-    .pf-gcal {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      background: var(--p-surface, #10151a);
-      border: 1px solid var(--p-line, rgba(255,255,255,.09));
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .pf-gcal iframe {
-      display: block;
-      width: 100%;
-      height: 720px;
-      border: 0;
-      background: #fff;
-    }
-    @media (max-width: 768px) {
-      .pf-gcal iframe { height: 600px; }
-    }
-    .pf-gcal-cta {
-      max-width: 1200px;
-      margin: 1rem auto 0;
-      text-align: center;
-      color: var(--p-text-mute, #b9c2bd);
-      font-size: .9rem;
-    }
-  </style>
+  <script src="assets/events-config.js" defer></script>
+  <script src="assets/events.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <a href="index.html" class="logo">PAWS FOR A CAUSE</a>
-    <nav aria-label="Primary">
-      <ul class="nav-list" id="primary-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="team.html">About Us</a></li>
-        <li><a href="services.html">Our Work</a></li>
-        <li><a href="events.html" class="active" aria-current="page">Events</a></li>
-        <li class="has-dd">
-          <a href="involved.html" aria-haspopup="true" aria-expanded="false">Get Involved ▾</a>
-          <ul class="dropdown" role="menu">
-            <li><a href="volunteer.html" role="menuitem">Volunteer</a></li>
-            <li><a href="partner.html"  role="menuitem">Become a Partner</a></li>
-            <li><a href="donate.html" role="menuitem">Donate</a></li>
-            <li><a href="jointheteam.html" role="menuitem">Join the Team</a></li>
-          </ul>
-        </li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </nav>
-    <a href="donate.html" class="btn-donate">Donate</a>
-    <div class="hamburger" aria-label="Toggle navigation">☰</div>
+  <header class="site-header">
+    <div class="site-header__in">
+      <a class="brand" href="index.html">PAWS FOR A CAUSE</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="events.html" aria-current="page">Events</a></li>
+          <li><a href="services.html">Our work</a></li>
+          <li><a href="team.html">About us</a></li>
+          <li class="sub">
+            <button type="button" aria-expanded="false" aria-controls="sub-involved">Get involved
+              <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul id="sub-involved">
+              <li><a href="involved.html">All ways to help</a></li>
+              <li><a href="partner.html">Become a partner</a></li>
+              <li><a href="jointheteam.html">Join the team</a></li>
+              <li><a href="jointheteam.html#start-a-chapter">Start a chapter</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="donate-btn" href="donate.html">Donate</a>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- Page hero -->
-    <section class="ip-hero" style="padding-block: clamp(2.5rem,5vw,3.75rem) clamp(1.25rem,2.5vw,1.75rem);">
-      <span class="ip-hero__glow" aria-hidden="true"></span>
-      <div class="ip-container">
-        <div class="ip-hero__inner ip-reveal" style="max-width:64ch;">
-          <p class="ip-eyebrow">Events</p>
-          <h1 class="ip-h1">Upcoming <span class="ip-accent">Events</span></h1>
-          <p class="ip-lede">
-            Stay up to date with volunteer opportunities, fundraisers, community outreach events,
-            and other PAWS FOR A CAUSE activities.
-          </p>
-        </div>
+    <section class="opening">
+      <div class="wrap">
+        <h1>Upcoming events</h1>
+        <p class="lead">Shelter days, supply drives and fundraisers with our partners around Lansing. All times are Michigan time.</p>
       </div>
     </section>
 
-    <!-- Full Google Calendar embed (with per-pageload cache-bust) -->
-    <section class="ip-section ip-section--tight" aria-labelledby="calendar-title" style="padding-block: clamp(0.5rem,1.5vw,1.25rem) clamp(2.5rem,5vw,4rem);">
-      <h2 id="calendar-title" class="ip-visually-hidden" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">PAWS FOR A CAUSE calendar</h2>
-      <div class="ip-container ip-reveal">
-        <div class="pf-gcal">
-          <iframe
-            id="pf-gcal-iframe"
-            data-src="https://calendar.google.com/calendar/embed?src=92d116d8967f4db2a69264e1140c27968ca325aca1ca411cf076be4b2fd6fbf6%40group.calendar.google.com&amp;ctz=America%2FDetroit&amp;mode=MONTH&amp;showPrint=0&amp;showCalendars=0"
-            title="PAWS FOR A CAUSE calendar"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            scrolling="no">
-          </iframe>
+    <section class="band" aria-label="Event list">
+      <div class="wrap">
+        <!-- Events come from assets/events-config.js -->
+        <div data-events="all">
+          <div class="no-events">
+            <h2>No events are scheduled right now.</h2>
+            <p>Join the volunteer list and we'll email you when the next one is confirmed. Signing up doesn't commit you to anything.</p>
+            <a class="action" href="volunteer.html#volunteer-list">Join the volunteer list</a>
+          </div>
         </div>
-        <p class="pf-gcal-cta">
-          <a class="ip-textlink"
-             href="https://calendar.google.com/calendar/u/0?cid=OTJkMTE2ZDg5NjdmNGRiMmE2OTI2NGUxMTQwYzI3OTY4Y2EzMjVhY2ExY2E0MTFjZjA3NmJlNGIyZmQ2ZmJmNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
-             target="_blank" rel="noopener noreferrer">
-            Open in Google Calendar
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </p>
+        <p style="margin-top:2rem">Prefer your own calendar? <a href="https://calendar.google.com/calendar/u/0?cid=OTJkMTE2ZDg5NjdmNGRiMmE2OTI2NGUxMTQwYzI3OTY4Y2EzMjVhY2ExY2E0MTFjZjA3NmJlNGIyZmQ2ZmJmNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">Add the PAWS Google Calendar</a>.</p>
+      </div>
+    </section>
+
+    <section class="band band--soft" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" style="margin-bottom:2.25rem">How events work</h2>
+        <ol class="steps">
+          <li><h3>Check the details</h3><p>Each event lists its time, place and any age limit. Partners set their own requirements.</p></li>
+          <li><h3>Register for that event</h3><p>The volunteer list keeps you informed. You still need to register for each event you want to attend.</p></li>
+          <li><h3>Watch your email</h3><p>We send event details and confirmation to the address you give us. Tell us early if you can't make it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="host-title">
+      <div class="wrap split">
+        <h2 id="host-title">Need volunteers for your event?</h2>
+        <div class="stack">
+          <p class="lead">We help shelters, rescues, schools and community groups find volunteers for adoption events, clinics, drives and outreach.</p>
+          <a class="more" href="partner.html">Tell us what you need <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; <span data-year>2026</span> PAWS FOR A CAUSE | <a href="privacy.html">Privacy Policy</a></p>
-    <div class="social">
-      <a href="https://www.facebook.com/share/1BhGDBvNin/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Facebook (opens in new tab)">Facebook</a>
-      <a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Instagram (opens in new tab)">Instagram</a>
-      <a href="mailto:pawsforacausemi@gmail.com" aria-label="Email PAWS FOR A CAUSE">Email</a>
+  <footer class="site-footer">
+    <div class="site-footer__in">
+      <div class="site-footer__about">
+        <p class="site-footer__name">PAWS FOR A CAUSE</p>
+        <p>A youth-led nonprofit in Okemos, Michigan, helping shelters and rescues through volunteers, supply drives and fundraising.</p>
+      </div>
+      <ul aria-label="Help">
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="donate.html?freq=monthly">Give monthly</a></li>
+      </ul>
+      <ul aria-label="About">
+        <li><a href="services.html">Our work</a></li>
+        <li><a href="team.html">About us</a></li>
+        <li><a href="partner.html">Become a partner</a></li>
+        <li><a href="jointheteam.html">Join the team</a></li>
+      </ul>
+      <ul aria-label="Contact">
+        <li><a href="mailto:pawsforacausemi@gmail.com">Email us</a></li>
+        <li><a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="contact.html">Contact form</a></li>
+      </ul>
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> PAWS FOR A CAUSE. Recognized as tax-exempt under section 501(c)(3). EIN 38-4362534. <a href="privacy.html">Privacy Policy</a></p>
     </div>
-    <p class="footer-note">A youth-led 501(c)(3) nonprofit organization based in Michigan.</p>
   </footer>
-
-  <script>
-  /* Cache-bust the calendar iframe on every pageload so the embed never
-     serves a stale disk-cached snapshot. Google's calendar view itself
-     is live, but the wrapping HTML can be cached by some browsers. */
-  (function () {
-    var iframe = document.getElementById('pf-gcal-iframe');
-    if (!iframe) return;
-    var src = iframe.getAttribute('data-src');
-    if (!src) return;
-    var sep = src.indexOf('?') === -1 ? '?' : '&';
-    iframe.src = src + sep + '_t=' + Date.now();
-  })();
-  </script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <meta property="og:type" content="website"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css"/>
   <link rel="stylesheet" href="assets/internal.css"/>
   <script src="scripts.js" defer></script>
@@ -83,32 +83,38 @@
       .contact-info__tile:hover, a.contact-info__tile:focus-visible { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/chrome.css"/>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <a href="index.html" class="logo">PAWS FOR A CAUSE</a>
-    <nav aria-label="Primary">
-      <ul class="nav-list" id="primary-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="team.html">About Us</a></li>
-        <li><a href="services.html">Our Work</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li class="has-dd">
-          <a href="involved.html" aria-haspopup="true" aria-expanded="false">Get Involved ▾</a>
-          <ul class="dropdown" role="menu">
-            <li><a href="volunteer.html" role="menuitem">Volunteer</a></li>
-            <li><a href="partner.html" role="menuitem">Become a Partner</a></li>
-            <li><a href="donate.html" role="menuitem">Donate</a></li>
-            <li><a href="jointheteam.html" role="menuitem">Join the Team</a></li>
-          </ul>
-        </li>
-        <li><a href="contact.html" class="active" aria-current="page">Contact Us</a></li>
-      </ul>
-    </nav>
-    <a href="donate.html" class="btn-donate">Donate</a>
-    <div class="hamburger" aria-label="Toggle navigation">☰</div>
+  <header class="site-header">
+    <div class="site-header__in">
+      <a class="brand" href="index.html">PAWS FOR A CAUSE</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="services.html">Our work</a></li>
+          <li><a href="team.html">About us</a></li>
+          <li class="sub">
+            <button type="button" aria-expanded="false" aria-controls="sub-involved">Get involved
+              <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul id="sub-involved">
+              <li><a href="involved.html">All ways to help</a></li>
+              <li><a href="partner.html">Become a partner</a></li>
+              <li><a href="jointheteam.html">Join the team</a></li>
+              <li><a href="jointheteam.html#start-a-chapter">Start a chapter</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="donate-btn" href="donate.html">Donate</a>
+    </div>
   </header>
 
   <main id="main">
@@ -122,7 +128,8 @@
           <h1 class="ip-h1">Let's <span class="ip-accent">Talk</span></h1>
           <p class="ip-lede">
             Questions about volunteering, events, partnerships, schools, chapters, or donations?
-            Tell us a little about what you need and we'll point you in the right direction.
+            Email <a class="ip-textlink" href="mailto:pawsforacausemi@gmail.com">pawsforacausemi@gmail.com</a>
+            and we'll point you in the right direction.
           </p>
         </div>
       </div>
@@ -164,17 +171,19 @@
     </section>
 
     <!-- EMBEDDED CONTACT FORM (Google Form) -->
-    <section class="ip-section ip-section--tight" aria-label="Contact form" style="padding-block: clamp(1rem,2vw,1.5rem) clamp(2.5rem,5vw,4rem);">
+    <section class="ip-section ip-section--tight" aria-label="Partner inquiry form" style="padding-block: clamp(1rem,2vw,1.5rem) clamp(2.5rem,5vw,4rem);">
       <div class="ip-container">
+        <h2 class="ip-h2" style="margin-bottom:.5rem;">Partner inquiries</h2>
+        <p class="ip-body" style="margin-bottom:1.5rem;">This form is for shelters, schools, businesses and groups that want to work with us. For anything else, please email.</p>
         <div class="form-embed-wrap ip-reveal">
           <div class="form-embed" id="formEmbed">
             <div class="form-embed__loading" aria-hidden="true">
               <span class="form-embed__spinner"></span>
-              <span>Loading contact form…</span>
+              <span>Loading partner form…</span>
             </div>
             <iframe
               src="https://docs.google.com/forms/d/e/1FAIpQLSewFCi7B20WAArP7QkKsDfP4C39lodAa7Mwt4OcRk7NhIcL9A/viewform?embedded=true"
-              title="PAWS FOR A CAUSE contact form"
+              title="PAWS FOR A CAUSE partner inquiry form"
               width="100%" height="1166" frameborder="0" marginheight="0" marginwidth="0"
               loading="lazy">
               Loading…
@@ -191,14 +200,31 @@
 
   </main>
 
-  <footer>
-    <p>&copy; <span data-year>2026</span> PAWS FOR A CAUSE | <a href="privacy.html">Privacy Policy</a></p>
-    <div class="social">
-      <a href="https://www.facebook.com/share/1BhGDBvNin/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Facebook (opens in new tab)">Facebook</a>
-      <a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Instagram (opens in new tab)">Instagram</a>
-      <a href="mailto:pawsforacausemi@gmail.com" aria-label="Email PAWS FOR A CAUSE">Email</a>
+  <footer class="site-footer">
+    <div class="site-footer__in">
+      <div class="site-footer__about">
+        <p class="site-footer__name">PAWS FOR A CAUSE</p>
+        <p>A youth-led nonprofit in Okemos, Michigan, helping shelters and rescues through volunteers, supply drives and fundraising.</p>
+      </div>
+      <ul aria-label="Help">
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="donate.html?freq=monthly">Give monthly</a></li>
+      </ul>
+      <ul aria-label="About">
+        <li><a href="services.html">Our work</a></li>
+        <li><a href="team.html">About us</a></li>
+        <li><a href="partner.html">Become a partner</a></li>
+        <li><a href="jointheteam.html">Join the team</a></li>
+      </ul>
+      <ul aria-label="Contact">
+        <li><a href="mailto:pawsforacausemi@gmail.com">Email us</a></li>
+        <li><a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="contact.html">Contact form</a></li>
+      </ul>
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> PAWS FOR A CAUSE. Recognized as tax-exempt under section 501(c)(3). EIN 38-4362534. <a href="privacy.html">Privacy Policy</a></p>
     </div>
-    <p class="footer-note">A youth-led 501(c)(3) nonprofit organization based in Michigan.</p>
   </footer>
 
   <script>

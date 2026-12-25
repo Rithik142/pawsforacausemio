@@ -1,182 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volunteer | PAWS FOR A CAUSE</title>
-  <meta name="description" content="Volunteer for animal welfare with PAWS FOR A CAUSE. Join the volunteer list for future opportunities, or register for a specific volunteer event."/>
-  <meta name="theme-color" content="#f7f8f5"/>
-  <meta property="og:title" content="Volunteer | PAWS FOR A CAUSE"/>
-  <meta property="og:description" content="Find meaningful, organized ways to support shelters, rescues, and community programs in Michigan."/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Volunteer with PAWS | PAWS FOR A CAUSE</title>
+  <meta name="description" content="Join the PAWS volunteer list and hear when Michigan shelters, rescues and community events need help."/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="canonical" href="https://pawsforacausemi.org/volunteer.html"/>
+  <meta property="og:title" content="Volunteer with PAWS | PAWS FOR A CAUSE"/>
+  <meta property="og:description" content="Join the PAWS volunteer list and hear when Michigan shelters, rescues and community events need help."/>
   <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://pawsforacausemi.org/volunteer.html"/>
+  <meta property="og:image" content="https://pawsforacausemi.org/images/photos/home-hero.jpg"/>
+
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/internal.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/pages.css"/>
+  <link rel="stylesheet" href="assets/chrome.css"/>
   <script src="scripts.js" defer></script>
+  <script src="assets/events-config.js" defer></script>
+  <script src="assets/events.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <a href="index.html" class="logo">PAWS FOR A CAUSE</a>
-    <nav aria-label="Primary">
-      <ul class="nav-list" id="primary-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="team.html">About Us</a></li>
-        <li><a href="services.html">Our Work</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li class="has-dd">
-          <a href="involved.html" aria-haspopup="true" aria-expanded="false">Get Involved ▾</a>
-          <ul class="dropdown" role="menu">
-            <li><a href="volunteer.html" class="active" aria-current="page" role="menuitem">Volunteer</a></li>
-            <li><a href="partner.html" role="menuitem">Become a Partner</a></li>
-            <li><a href="donate.html" role="menuitem">Donate</a></li>
-            <li><a href="jointheteam.html" role="menuitem">Join the Team</a></li>
-          </ul>
-        </li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </nav>
-    <a href="donate.html" class="btn-donate">Donate</a>
-    <div class="hamburger" aria-label="Toggle navigation">☰</div>
+  <header class="site-header">
+    <div class="site-header__in">
+      <a class="brand" href="index.html">PAWS FOR A CAUSE</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="volunteer.html" aria-current="page">Volunteer</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="services.html">Our work</a></li>
+          <li><a href="team.html">About us</a></li>
+          <li class="sub">
+            <button type="button" aria-expanded="false" aria-controls="sub-involved">Get involved
+              <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul id="sub-involved">
+              <li><a href="involved.html">All ways to help</a></li>
+              <li><a href="partner.html">Become a partner</a></li>
+              <li><a href="jointheteam.html">Join the team</a></li>
+              <li><a href="jointheteam.html#start-a-chapter">Start a chapter</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="donate-btn" href="donate.html">Donate</a>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- HERO -->
-    <section class="ip-hero" style="padding-block: clamp(2.5rem,5vw,3.75rem) clamp(1rem,2.5vw,1.5rem);">
-      <span class="ip-hero__glow" aria-hidden="true"></span>
-      <div class="ip-container">
-        <div class="ip-hero__inner ip-reveal" style="max-width:64ch;">
-          <p class="ip-eyebrow">Volunteer</p>
-          <h1 class="ip-h1">Volunteer for <span class="ip-accent">Animal Welfare</span></h1>
-          <p class="ip-lede">
-            Find organized, age-appropriate ways to support shelters, rescues, and community programs.
-          </p>
-          <div class="ip-hero__cta vol-hero-cta">
-            <a href="#volunteer-list" class="btn btn--primary">Join Volunteer List
-              <svg class="ip-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="#event-volunteer" class="btn btn--secondary">Volunteer for an Event</a>
-          </div>
-          <p class="vol-helper">
-            <strong>Not sure where to start?</strong> Join the volunteer list and we'll notify you about future opportunities.
-          </p>
+    <section class="opening">
+      <div class="wrap">
+        <h1>Volunteer with PAWS</h1>
+        <p class="lead">Join the list and we'll email you when a shelter, rescue or community event needs help. Most opportunities need no experience.</p>
+        <div class="actions">
+          <a class="action" href="#volunteer-list">Join the volunteer list</a>
+          <a class="more" href="events.html">See upcoming events <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- VOLUNTEER OPTIONS — two side-by-side forms -->
-    <section class="ip-section ip-section--tight" aria-label="Volunteer options" style="padding-block: clamp(1rem,2vw,1.5rem) clamp(2rem,4vw,3rem);">
-      <div class="ip-container">
-        <div class="vol-forms">
+    <section class="band" aria-labelledby="tasks-title">
+      <div class="wrap split">
+        <h2 id="tasks-title">What volunteers do</h2>
+        <ul class="tasks">
+          <li><h3>Help at events</h3><p>Handle dogs, greet visitors, and set up for adoption events, clinics and fundraisers.</p></li>
+          <li><h3>Collect supplies</h3><p>Run food and supply drives for the specific items a partner has asked for.</p></li>
+          <li><h3>Raise money</h3><p>Plan community fundraisers that support shelters and rescues.</p></li>
+          <li><h3>Spread the word</h3><p>Share adoptable animals and partner needs with your school and neighbors.</p></li>
+        </ul>
+      </div>
+    </section>
 
-          <!-- CARD 1: Join the Volunteer List -->
-          <article class="vol-card vol-card--list ip-reveal" id="volunteer-list">
-            <span class="vol-card__badge">Recommended for first-time volunteers</span>
-            <h2 class="vol-card__title">Join the Volunteer List</h2>
-            <p class="vol-card__desc">Get notified about future volunteer opportunities, outreach projects, supply drives, and community events.</p>
-            <div class="form-embed" data-form-embed>
-              <div class="form-embed__loading" aria-hidden="true">
-                <span class="form-embed__spinner"></span>
-                <span>Loading form…</span>
-              </div>
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSczPN5gm5cPO7otlFD0GZcxKf_CjqAdITJY0X1P-42i_Vg1jQ/viewform?embedded=true"
-                title="Join the Volunteer List form"
-                width="100%" height="1132" frameborder="0" marginheight="0" marginwidth="0"
-                loading="lazy">
-                Loading…
-              </iframe>
-            </div>
-          </article>
+    <section class="band band--soft" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 id="steps-title" style="margin-bottom:2.25rem">Getting started</h2>
+        <ol class="steps">
+          <li><h3>Join the list</h3><p>Fill out the short form below. It asks for your name, age, contact details and city.</p></li>
+          <li><h3>Hear about events</h3><p>We email you when something is confirmed, with the date, place and any age limit.</p></li>
+          <li><h3>Register and show up</h3><p>Pick an event and sign up for it. Someone will explain what to do when you arrive.</p></li>
+        </ol>
+      </div>
+    </section>
 
-          <!-- CARD 2: Volunteer for an Event -->
-          <article class="vol-card vol-card--event ip-reveal d1" id="event-volunteer">
-            <span class="vol-card__badge">For confirmed event volunteers</span>
-            <h2 class="vol-card__title">Volunteer for an Event</h2>
-            <p class="vol-card__desc">Already found an event you'd like to attend? Register here for a specific volunteer event.</p>
-            <div class="form-embed" data-form-embed>
-              <div class="form-embed__loading" aria-hidden="true">
-                <span class="form-embed__spinner"></span>
-                <span>Loading form…</span>
-              </div>
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLScRlluMC_P15YlJ8YREvoAvlVcvBfnvWP2SpZ8t_iiQHBNwPA/viewform?embedded=true"
-                title="Volunteer for an Event form"
-                width="100%" height="1380" frameborder="0" marginheight="0" marginwidth="0"
-                loading="lazy">
-                Loading…
-              </iframe>
-            </div>
-          </article>
-
+    <section class="band" id="volunteer-list" aria-labelledby="list-title">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 id="list-title">Join the volunteer list</h2>
+          <p class="lead">This adds you to our updates. It doesn't sign you up for a specific event.</p>
+        </div>
+        <div class="signup">
+          <h3>What the form asks</h3>
+          <ul class="plain">
+            <li>Your name and age</li>
+            <li>Your email and phone number</li>
+            <li>Your city (optional)</li>
+            <li>Permission to send you volunteer updates</li>
+          </ul>
+          <!-- The form is linked, not embedded, because its settings require a Google sign-in,
+               which doesn't work inside another page. See docs/updating-the-site.md. -->
+          <a class="action" href="https://docs.google.com/forms/d/e/1FAIpQLSczPN5gm5cPO7otlFD0GZcxKf_CjqAdITJY0X1P-42i_Vg1jQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="Open the volunteer form (opens in new tab)">Open the volunteer form</a>
+          <p class="form-help">Google asks you to sign in before you can send it.</p>
+          <p class="form-help"><strong>No Google account?</strong> <a href="mailto:pawsforacausemi@gmail.com?subject=Join%20the%20volunteer%20list&amp;body=Name%3A%0AAge%3A%0APhone%3A%0ACity%3A%0A%0AI%20agree%20to%20receive%20volunteer%20updates%20from%20PAWS%20for%20a%20Cause.">Email us the same details</a> at pawsforacausemi@gmail.com and we'll add you.</p>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="ip-section ip-section--tight ip-section--surface" aria-labelledby="vol-faq-title" style="padding-block: clamp(1.75rem,3.5vw,2.75rem);">
-      <div class="ip-container">
-        <div class="ip-split">
-          <div class="ip-reveal">
-            <div class="ip-rule" aria-hidden="true"></div>
-            <p class="ip-eyebrow ip-eyebrow--pink">FAQ</p>
-            <h2 id="vol-faq-title" class="ip-h2">What to know</h2>
-            <p class="ip-body">
-              Opportunities vary by partner organization. Each event lists its own requirements —
-              always review the specific event before you go.
-            </p>
+    <section class="band band--soft" id="event-volunteer" aria-labelledby="event-title">
+      <div class="wrap split">
+        <h2 id="event-title">Register for an event</h2>
+        <div data-events="all">
+          <div class="no-events">
+            <h3>Event registration is closed for now.</h3>
+            <p>There are no upcoming events to register for. People on the volunteer list hear first when registration opens.</p>
+            <a class="more" href="#volunteer-list">Join the volunteer list <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div class="ip-values ip-reveal d1" style="border-top:0;">
-            <details class="ip-value" open>
-              <summary><span class="ip-value__n">—</span><span class="ip-value__t">Who can volunteer?</span><svg class="ip-value__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <p class="ip-value__c">Students and community members are welcome. Some events have a minimum age set by the partner organization. Group and family volunteering is often available.</p>
-            </details>
-            <details class="ip-value">
-              <summary><span class="ip-value__n">—</span><span class="ip-value__t">Do I need experience?</span><svg class="ip-value__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <p class="ip-value__c">No. Most opportunities need no prior experience — just a willingness to help. Event leaders explain what to do when you arrive.</p>
-            </details>
-            <details class="ip-value">
-              <summary><span class="ip-value__n">—</span><span class="ip-value__t">Can students volunteer?</span><svg class="ip-value__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <p class="ip-value__c">Yes — we're a youth-led organization. Many opportunities can count toward school or club service-hour requirements; let us know what your school needs.</p>
-            </details>
-            <details class="ip-value">
-              <summary><span class="ip-value__n">—</span><span class="ip-value__t">Are parents required?</span><svg class="ip-value__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <p class="ip-value__c">When an event has an age minimum or requires guardian permission, it will be stated on the event. For some minors, a parent or guardian may need to provide consent and contact information.</p>
-            </details>
-            <details class="ip-value">
-              <summary><span class="ip-value__n">—</span><span class="ip-value__t">How do I find events?</span><svg class="ip-value__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <p class="ip-value__c">Browse the <a class="ip-textlink" href="events.html">events calendar</a> for upcoming shelter visits, fundraisers, supply drives, and community events — then register using the event volunteer form above.</p>
-            </details>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <h2 id="faq-title">Before you sign up</h2>
+        <div class="faq">
+          <details open><summary>Who can volunteer?</summary><p>Students and community members are welcome. Some events have a minimum age set by the partner. Group and family volunteering is often available.</p></details>
+          <details><summary>Do I need experience?</summary><p>No. Most opportunities need no prior experience, and event leaders explain what to do when you arrive.</p></details>
+          <details><summary>Is there an orientation?</summary><p>Some partners require one. Ingham County Animal Control &amp; Shelter asks volunteers to complete an orientation before helping at its events. We'll tell you when an event needs one.</p></details>
+          <details><summary>Can I earn service hours?</summary><p>Many opportunities can count toward school or club service hours. Tell us what your school needs before the event.</p></details>
+          <details><summary>Does a parent need to come?</summary><p>If an event has an age limit or needs a guardian's permission, the event listing will say so. Some minors may need a parent or guardian to provide consent and contact information.</p></details>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; <span data-year>2026</span> PAWS FOR A CAUSE | <a href="privacy.html">Privacy Policy</a></p>
-    <div class="social">
-      <a href="https://www.facebook.com/share/1BhGDBvNin/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Facebook (opens in new tab)">Facebook</a>
-      <a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer" aria-label="PAWS FOR A CAUSE on Instagram (opens in new tab)">Instagram</a>
-      <a href="mailto:pawsforacausemi@gmail.com" aria-label="Email PAWS FOR A CAUSE">Email</a>
+  <footer class="site-footer">
+    <div class="site-footer__in">
+      <div class="site-footer__about">
+        <p class="site-footer__name">PAWS FOR A CAUSE</p>
+        <p>A youth-led nonprofit in Okemos, Michigan, helping shelters and rescues through volunteers, supply drives and fundraising.</p>
+      </div>
+      <ul aria-label="Help">
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="donate.html?freq=monthly">Give monthly</a></li>
+      </ul>
+      <ul aria-label="About">
+        <li><a href="services.html">Our work</a></li>
+        <li><a href="team.html">About us</a></li>
+        <li><a href="partner.html">Become a partner</a></li>
+        <li><a href="jointheteam.html">Join the team</a></li>
+      </ul>
+      <ul aria-label="Contact">
+        <li><a href="mailto:pawsforacausemi@gmail.com">Email us</a></li>
+        <li><a href="https://www.instagram.com/pawsforacausemi" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="contact.html">Contact form</a></li>
+      </ul>
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> PAWS FOR A CAUSE. Recognized as tax-exempt under section 501(c)(3). EIN 38-4362534. <a href="privacy.html">Privacy Policy</a></p>
     </div>
-    <p class="footer-note">A youth-led 501(c)(3) nonprofit organization based in Michigan.</p>
   </footer>
-
-  <script>
-  (function () {
-    document.querySelectorAll('[data-form-embed]').forEach(function (wrap) {
-      var iframe = wrap.querySelector('iframe');
-      if (!iframe) return;
-      iframe.addEventListener('load', function () { wrap.classList.add('is-loaded'); });
-      setTimeout(function () { wrap.classList.add('is-loaded'); }, 6000);
-    });
-  })();
-  </script>
 </body>
 </html>

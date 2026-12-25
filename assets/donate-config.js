@@ -60,6 +60,7 @@ window.PAWS_DONATE = {
       },
       // Generic "Donation" link — donor enters the amount on Stripe's page.
       // Used by the Custom button and by any preset without a dedicated link.
+      // donate.js adds the chosen amount so Stripe opens with it filled in.
       custom: "https://buy.stripe.com/dRm9ATauZ8l51RO5ADf7i00"
     }
   },
@@ -89,7 +90,7 @@ window.PAWS_DONATE = {
     }
   ],
 
-  /* One-time preset amounts (last one renders as "$5,000+"). */
+  /* One-time amounts. Each charges exactly the figure shown; larger gifts use Custom. */
   oneTimePresets: [25, 50, 100, 250, 500, 1000, 2500, 5000],
 
   /* Configurable tax-acknowledgment language (review with the organization). */

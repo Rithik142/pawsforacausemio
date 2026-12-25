@@ -1,7 +1,7 @@
 /* ===========================================================================
    PAWS FOR A CAUSE — site-wide interactions.
-   Keep small and dependency-free: nav, mobile menu, dropdowns, reveals,
-   forms (Formspree), year stamping, smooth scroll, reduced-motion handling.
+   Keep small and dependency-free: header menus, story photo motion, photo spaces,
+   forms (Formspree), year stamping, reduced-motion handling.
    =========================================================================== */
 (function () {
   'use strict';
@@ -22,30 +22,6 @@
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());
     });
-
-    /* ----- 2. Auto-reveal anything already in view; observe the rest ----- */
-    var revealEls = document.querySelectorAll('.reveal, .ip-reveal');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach(function (el) { el.classList.add('visible'); });
-    } else {
-      var io = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            obs.unobserve(e.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-
-      revealEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.add('visible');
-        } else {
-          io.observe(el);
-        }
-      });
-    }
 
     /* ----- 2b. Numbered process: progress line + active step ----- */
     (function () {
@@ -69,159 +45,74 @@
       items.forEach(function (s) { sio.observe(s); });
     })();
 
-    /* ----- 3. Mobile nav toggle + accessibility ----- */
-    var burger = document.querySelector('.hamburger');
-    var menu = document.querySelector('nav .nav-list');
-    if (burger && menu) {
-      // promote burger to a real button-like control
-      if (!burger.hasAttribute('role')) burger.setAttribute('role', 'button');
-      if (!burger.hasAttribute('tabindex')) burger.setAttribute('tabindex', '0');
-      burger.setAttribute('aria-controls', 'primary-nav');
-      burger.setAttribute('aria-expanded', 'false');
-      burger.setAttribute('aria-label', 'Toggle navigation');
-      if (!menu.id) menu.id = 'primary-nav';
+    /* ----- 3. Header: phone menu and "Get involved" list ----- */
+    var menuBtn = document.querySelector('.menu-btn');
+    var siteNav = document.getElementById('site-nav');
+    var sub = document.querySelector('.site-nav .sub');
+    var subBtn = sub && sub.querySelector('button');
 
-      function setMenuOpen(open) {
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menu.classList.toggle('show', open);
-        document.body.classList.toggle('nav-open', open);
-        if (!open) {
-          // close any open dropdowns when menu closes
-          document.querySelectorAll('.has-dd.open').forEach(function (li) {
-            li.classList.remove('open');
-            var trigger = li.querySelector(':scope > a');
-            if (trigger) trigger.setAttribute('aria-expanded', 'false');
-          });
-        }
-      }
+    function setMenu(open) {
+      siteNav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    }
+    function setSub(open) {
+      sub.classList.toggle('is-open', open);
+      subBtn.setAttribute('aria-expanded', String(open));
+    }
 
-      burger.addEventListener('click', function () {
-        setMenuOpen(!menu.classList.contains('show'));
+    if (menuBtn && siteNav) {
+      menuBtn.addEventListener('click', function () {
+        setMenu(!siteNav.classList.contains('is-open'));
       });
-      burger.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setMenuOpen(!menu.classList.contains('show'));
-        }
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
       });
-
-      // close menu on Escape
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menu.classList.contains('show')) {
-          setMenuOpen(false);
-          burger.focus();
-        }
-      });
-
-      // close menu when clicking outside
-      document.addEventListener('click', function (e) {
-        if (!menu.classList.contains('show')) return;
-        var inside = menu.contains(e.target) || burger.contains(e.target);
-        if (!inside) setMenuOpen(false);
-      });
-
-      // close menu when a nav link is followed
-      menu.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          // allow dropdown-trigger clicks to open dropdown on mobile (handled below)
-          if (a.closest('.has-dd') && a.parentElement.classList.contains('has-dd')) {
-            return;
-          }
-          setMenuOpen(false);
-        });
+    }
+    if (sub && subBtn) {
+      subBtn.addEventListener('click', function () {
+        setSub(!sub.classList.contains('is-open'));
       });
     }
 
-    /* ----- 4. Dropdown ("Get Involved") — works on touch + keyboard ----- */
-    document.querySelectorAll('.has-dd').forEach(function (li) {
-      var trigger = li.querySelector(':scope > a');
-      var dropdown = li.querySelector(':scope > .dropdown');
-      if (!trigger || !dropdown) return;
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.setAttribute('aria-haspopup', 'true');
-
-      function closeOthers() {
-        document.querySelectorAll('.has-dd.open').forEach(function (other) {
-          if (other !== li) {
-            other.classList.remove('open');
-            var t = other.querySelector(':scope > a');
-            if (t) t.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      // On small screens trigger toggles dropdown (and prevents nav)
-      trigger.addEventListener('click', function (e) {
-        var isMobile = window.matchMedia('(max-width: 900px)').matches;
-        if (!isMobile) return; // desktop uses :hover/:focus-within
-        e.preventDefault();
-        closeOthers();
-        var nowOpen = li.classList.toggle('open');
-        trigger.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
-      });
-
-      // Keyboard support: open on Enter/Space
-      trigger.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          closeOthers();
-          var nowOpen = li.classList.toggle('open');
-          trigger.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
-          if (nowOpen) {
-            var first = dropdown.querySelector('a');
-            if (first) first.focus();
-          }
-        } else if (e.key === 'Escape') {
-          li.classList.remove('open');
-          trigger.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      // Keep aria-expanded in sync with desktop :hover/:focus-within state
-      li.addEventListener('mouseenter', function () {
-        trigger.setAttribute('aria-expanded', 'true');
-      });
-      li.addEventListener('mouseleave', function () {
-        if (!li.classList.contains('open')) {
-          trigger.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      // close dropdown if focus leaves
-      li.addEventListener('focusout', function (e) {
-        if (!li.contains(e.relatedTarget)) {
-          li.classList.remove('open');
-          trigger.setAttribute('aria-expanded', 'false');
-        }
-      });
+    // Close on Escape, on a click elsewhere, or when keyboard focus moves away
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (sub && sub.classList.contains('is-open')) { setSub(false); subBtn.focus(); return; }
+      if (siteNav && siteNav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
     });
-
-    /* ----- 5. Smooth anchor scrolling that respects sticky header ----- */
-    var headerH = parseInt(
-      getComputedStyle(document.documentElement).getPropertyValue('--header-height'),
-      10
-    );
-    if (!Number.isFinite(headerH)) headerH = 80;
-
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var href = a.getAttribute('href');
-        if (!href || href === '#' || href.length < 2) return;
-        var target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 8;
-        window.scrollTo({
-          top: top,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth'
-        });
-        // move focus for screen readers
-        if (!target.hasAttribute('tabindex')) {
-          target.setAttribute('tabindex', '-1');
-        }
-        target.focus({ preventScroll: true });
-      });
+    document.addEventListener('click', function (e) {
+      if (sub && !sub.contains(e.target)) setSub(false);
+      if (siteNav && !e.target.closest('.site-header')) setMenu(false);
     });
+    var siteHeader = document.querySelector('.site-header');
+    if (siteHeader && siteNav) {
+      siteHeader.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget) return;
+        if (sub && !sub.contains(e.relatedTarget)) setSub(false);
+        if (!siteHeader.contains(e.relatedTarget)) setMenu(false);
+      });
+    }
+
+    /* ----- 4. Story photo: one small rise as it enters view ----- */
+    var storyPhoto = document.querySelector('[data-rise]');
+    if (storyPhoto && !prefersReducedMotion && 'IntersectionObserver' in window &&
+        storyPhoto.getBoundingClientRect().top > window.innerHeight) {
+      storyPhoto.classList.add('rise');
+      var riseObserver = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        storyPhoto.classList.add('is-in');
+        riseObserver.disconnect();
+      }, { threshold: 0.15 });
+      riseObserver.observe(storyPhoto);
+    }
+
+    /* ----- 5. Empty photo spaces: shown on previews, hidden on the live site -----
+       Add ?photos=show to any live address to see them there too. */
+    var isLive = /(^|\.)pawsforacausemi\.org$/.test(location.hostname);
+    if (!isLive || /[?&]photos=show\b/.test(location.search)) {
+      document.documentElement.classList.add('show-slots');
+    }
 
     /* ----- 6. Contact form (Formspree, optional) ----- */
     var contactForm = document.getElementById('contactForm');
@@ -285,18 +176,6 @@
 
     /* ----- 8. Partner & volunteer forms handle their own submit inline
        (see partner.html / volunteer.html) to avoid double submission. ----- */
-
-    /* ----- 9. Mark active nav link based on current pathname ----- */
-    try {
-      var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-      document.querySelectorAll('.nav-list a[href]').forEach(function (a) {
-        var hrefFile = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
-        if (hrefFile === here) {
-          a.classList.add('active');
-          a.setAttribute('aria-current', 'page');
-        }
-      });
-    } catch (e) { /* ignore */ }
 
     /* ----- 10. Events filter dropdown (legacy) ----- */
     var filterSelect = document.getElementById('event-filter');

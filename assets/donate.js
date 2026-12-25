@@ -23,10 +23,14 @@
     currency: (CFG.org && CFG.org.currency) || "USD",
     maximumFractionDigits: 0
   });
-  function money(n) { try { return fmt.format(n); } catch (_) { return SYM + n; } }
+  function money(n) {
+    // Show cents when there are any, so the summary always equals the charge
+    if (n % 1 !== 0) return SYM + n.toFixed(2);
+    try { return fmt.format(n); } catch (_) { return SYM + n; }
+  }
 
   // ---- State ----
-  var state = { freq: "monthly", amount: 50, custom: false, customValue: null };
+  var state = { freq: "onetime", amount: 50, custom: false, customValue: null };
 
   // ---- Elements ----
   var freqMonthlyBtn = document.getElementById("freq-monthly");
@@ -60,16 +64,12 @@
     if (opts.custom) {
       btn.innerHTML = '<span class="amt__main">Custom</span>';
     } else if (opts.tier) {
-      var annual = value * 12;
       btn.innerHTML =
-        (opts.featured ? '<span class="amt__badge">Most Popular</span>' : '') +
         '<span class="amt__price">' + money(value) + '<span class="amt__per">/mo</span></span>' +
-        '<span class="amt__annual">' + money(annual) + ' annually</span>' +
         '<span class="amt__name">' + opts.name + '</span>' +
         '<span class="amt__desc">' + opts.desc + '</span>';
     } else {
-      var label = opts.plus ? money(value).replace(/\.00$/, "") + "+" : money(value);
-      btn.innerHTML = '<span class="amt__main">' + label + '</span>';
+      btn.innerHTML = '<span class="amt__main">' + money(value) + '</span>';
     }
     return btn;
   }
@@ -82,8 +82,8 @@
 
   // One-time presets
   var presets = CFG.oneTimePresets || [];
-  presets.forEach(function (v, i) {
-    oneTimeGroup.appendChild(makeOption(v, { plus: i === presets.length - 1 }));
+  presets.forEach(function (v) {
+    oneTimeGroup.appendChild(makeOption(v));
   });
   oneTimeGroup.appendChild(makeOption(null, { custom: true }));
 
@@ -104,7 +104,7 @@
     return state.freq === "monthly" ? monthlyGroup : oneTimeGroup;
   }
 
-  function selectOption(btn, focus) {
+  function selectOption(btn, focus, enterAmount) {
     var group = activeGroup();
     clearGroup(group);
     btn.classList.add("is-selected");
@@ -116,7 +116,7 @@
     if (val === "custom") {
       state.custom = true;
       state.amount = null;
-      showCustom(true);
+      showCustom(true, enterAmount);
     } else {
       state.custom = false;
       state.amount = parseInt(val, 10);
@@ -125,13 +125,14 @@
     update();
   }
 
-  function showCustom(show) {
+  function showCustom(show, enterAmount) {
     if (!customWrap) return;
     customWrap.hidden = !show;
     if (show) {
       // place the custom input right after the active group
       activeGroup().parentNode.insertBefore(customWrap, activeGroup().nextSibling);
-      window.setTimeout(function () { if (customInput) customInput.focus(); }, 0);
+      // Move into the field on a click or Enter, not while arrowing past the option
+      if (enterAmount && customInput) window.setTimeout(function () { customInput.focus(); }, 0);
     } else {
       clearCustomError();
     }
@@ -165,6 +166,13 @@
   }
 
   // ---- Resolve the correct Stripe Payment Link (safe by frequency) ----
+  // The general one-time link lets donors set the amount and opens at $25 by default.
+  // Passing the chosen amount makes Stripe open with the same figure shown here.
+  function withAmount(url, amount) {
+    if (amount == null) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "__prefilled_amount=" + Math.round(amount * 100);
+  }
+
   function resolveLink() {
     var L = CFG.links || {};
     if (state.freq === "monthly") {
@@ -175,7 +183,7 @@
     } else {
       var o = L.oneTime || {};
       if (!state.custom && o.preset && o.preset[state.amount]) return { url: o.preset[state.amount], exact: true };
-      if (o.custom) return { url: o.custom, exact: false };
+      if (o.custom) return { url: withAmount(o.custom, effectiveAmount()), exact: false };
       return { url: null, reason: "onetime" };
     }
   }
@@ -193,10 +201,10 @@
 
     // summary
     if (sumAmount) sumAmount.textContent = (amt != null) ? money(amt) : (SYM + "—");
-    if (sumFreq) sumFreq.textContent = monthly ? "per month" : "one-time";
+    if (sumFreq) sumFreq.textContent = monthly ? "per month" : "one time";
     if (sumRenew) sumRenew.textContent = monthly
       ? "Renews automatically each month until you cancel."
-      : "A single gift — charged once.";
+      : "A single gift, charged once.";
     if (disclosure) disclosure.hidden = !monthly;
 
     // checkout state
@@ -209,7 +217,7 @@
     }
     if (!resolved.url) {
       if (resolved.reason === "monthly") {
-        setCheckout(false, "Monthly giving is being finalized. Please choose a one-time gift or email " + CFG.org.donationEmail + ".");
+        setCheckout(false, "Custom monthly gifts aren't available online yet. Choose $25, $50 or $100 a month, or give a custom amount one time.");
       } else {
         setCheckout(false, "Online giving is being set up. Please email " + CFG.org.donationEmail + ".");
       }
@@ -219,12 +227,12 @@
     // enabled
     checkoutBtn.href = resolved.url;
     var label = monthly
-      ? "Continue — " + money(amt) + "/mo"
-      : "Continue — " + money(amt) + " gift";
+      ? "Give " + money(amt) + " a month"
+      : "Give " + money(amt) + " once";
     checkoutBtn.querySelector(".donate-checkout__label").textContent = label;
     setCheckout(true, resolved.exact
       ? "Opens Stripe's secure checkout in a new tab."
-      : "You'll confirm your " + (monthly ? "monthly " : "") + "amount on Stripe's secure page.");
+      : "Opens Stripe's secure checkout in a new tab, with " + money(amt) + " filled in.");
   }
 
   function validateCustomSilently() {
@@ -294,7 +302,7 @@
   function wireGroup(group) {
     group.addEventListener("click", function (e) {
       var btn = e.target.closest(".amt");
-      if (btn) selectOption(btn, false);
+      if (btn) selectOption(btn, false, true);
     });
     group.addEventListener("keydown", function (e) {
       var items = optionsIn(group);
@@ -303,7 +311,7 @@
       var next = null;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") next = items[(idx + 1) % items.length];
       else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = items[(idx - 1 + items.length) % items.length];
-      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); selectOption(items[idx], false); return; }
+      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); selectOption(items[idx], false, true); return; }
       if (next) { e.preventDefault(); selectOption(next, true); }
     });
   }
@@ -321,16 +329,19 @@
     if (state.custom && !validateCustom()) { e.preventDefault(); if (customInput) customInput.focus(); return; }
   });
 
-  // Hero CTA shortcuts (Donate Monthly / One-time)
-  document.querySelectorAll("[data-set-freq]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      var f = el.getAttribute("data-set-freq");
-      setFrequency(f, false);
-    });
-  });
-
   // ---- Init ----
-  setFrequency("monthly", false);
+  // Plain "Donate" links open one-time giving. Links can choose something else:
+  //   donate.html?freq=monthly            monthly giving
+  //   donate.html?freq=monthly&amount=25  a monthly level
+  //   donate.html?amount=100              a one-time amount (or amount=custom)
+  function applyLink() {
+    var q = new URLSearchParams(location.search);
+    setFrequency(q.get("freq") === "monthly" ? "monthly" : "onetime", false);
+    var wanted = q.get("amount");
+    var match = wanted && optionsIn(activeGroup()).filter(function (b) { return b.dataset.value === wanted; })[0];
+    if (match) selectOption(match, false);
+  }
+  applyLink();
 
   // Stamp configurable legal/contact text where present
   document.querySelectorAll("[data-cfg-tax]").forEach(function (el) { el.textContent = CFG.taxLine; });
